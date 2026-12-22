@@ -181,9 +181,6 @@ function UserPanel({
 
       <div className="ds-user-reset">
         <h3 className="ds-side-title">Atur ulang kata sandi</h3>
-        <p className="ds-card-hint">
-          Pengguna lupa sandi? Buat sandi baru lalu sampaikan langsung ke orangnya.
-        </p>
         {resetError ? (
           <InlineAlert role="alert" title="Kata sandi belum diatur ulang">
             {resetError}
@@ -340,7 +337,7 @@ export default function AdminUsersPage() {
     <div className="ds-screen">
       <PageHeader
         title="Pengguna"
-        lede="Siapa yang bisa masuk dan apa yang boleh mereka lakukan. Akun tidak dihapus, cukup dinonaktifkan, karena riwayat stok merujuk ke akun ini."
+        lede="Kelola akses dan peran pengguna. Nonaktifkan akun yang tidak digunakan."
         actions={
           loadError?.missing ? undefined : <Button onClick={openCreate}>Tambah pengguna</Button>
         }

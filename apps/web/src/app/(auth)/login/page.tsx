@@ -109,14 +109,6 @@ export default function LoginPage() {
         <div className="ds-login-pitch">
           <h1 className="ds-login-headline">Satu catatan stok untuk gudang dan dapur.</h1>
           <div className="ds-login-legend">
-            <span>
-              <LocationShape location="warehouse" className="on-dark" />
-              Gudang: terima, setujui, kirim
-            </span>
-            <span>
-              <LocationShape location="kitchen" className="on-dark" />
-              Dapur: minta, terima, tutup shift
-            </span>
           </div>
         </div>
 
@@ -157,7 +149,7 @@ export default function LoginPage() {
             <h2 id="login-title" className="ds-login-title">
               Masuk
             </h2>
-            <p className="ds-login-lede">Pakai akun staf yang diberikan Super Admin.</p>
+            <p className="ds-login-lede">Masukkan akun untuk melanjutkan.</p>
           </div>
 
           <label className="ds-field">
@@ -195,7 +187,7 @@ export default function LoginPage() {
           </Button>
 
           <p className="ds-login-note">
-            Lupa kata sandi? Minta Super Admin mengatur ulang dari menu Pengguna.
+            Hubungi administrator sistem jika lupa kata sandi.
           </p>
         </form>
       </section>

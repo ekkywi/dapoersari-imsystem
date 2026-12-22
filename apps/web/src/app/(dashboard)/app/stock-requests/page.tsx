@@ -37,7 +37,7 @@ const TABS: { id: TabId; label: string; statuses: string[]; hint: string; empty:
     id: "aktif",
     label: "Aktif",
     statuses: ["submitted", "approved", "transferred"],
-    hint: "Semua yang masih berjalan. Terlama di atas.",
+    hint: "Permintaan yang sedang berjalan.",
     empty: "Tidak ada permintaan yang sedang berjalan.",
   },
   {
@@ -165,10 +165,10 @@ function titleFor(focus: RequestFocus | null): string {
 
 function ledeFor(focus: RequestFocus | null): string {
   if (focus === "warehouse") {
-    return "Permintaan dari dapur. Tinjau ketersediaan stok, setujui atau tolak, lalu kirim barangnya.";
+    return "Permintaan dari dapur.";
   }
   if (focus === "kitchen") {
-    return "Ajukan kebutuhan bahan ke gudang, lalu konfirmasi saat kiriman sampai di dapur.";
+    return "Ajukan kebutuhan bahan ke gudang.";
   }
   return "Pengajuan, persetujuan, pengiriman, dan penerimaan.";
 }

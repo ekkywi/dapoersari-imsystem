@@ -158,7 +158,7 @@ export default function StockInsPage() {
       <PageHeader
         kicker={<LocationTag location="warehouse" label="Pintu gudang" />}
         title="Persediaan masuk"
-        lede="Catat barang dari pemasok. Satu baris per item, berita acaranya bisa langsung dicetak."
+        lede="Catat stok masuk dari pemasok."
       />
 
       {loadError ? (
