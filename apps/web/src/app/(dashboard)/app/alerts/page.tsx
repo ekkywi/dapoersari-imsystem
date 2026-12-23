@@ -98,7 +98,7 @@ function AlertsContent() {
     <div className="ds-screen">
       <PageHeader
         title="Peringatan persediaan"
-        lede="Item yang stoknya sudah sama dengan atau di bawah batas minimum. Yang paling mendesak ada di atas."
+        lede="Daftar item dengan stok dibawah batas minimal."
         actions={
           <LinkButton href="/app" variant="secondary">
             Ringkasan

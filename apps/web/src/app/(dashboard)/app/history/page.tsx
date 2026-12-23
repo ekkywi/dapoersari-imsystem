@@ -155,7 +155,7 @@ function HistoryContent() {
     <div className="ds-screen">
       <PageHeader
         title="Riwayat"
-        lede="Setiap perubahan stok dan catatan aktivitas, dari yang terbaru."
+        lede="Setiap perubahan stok dan catatan aktivitas"
       />
 
       <Tabs

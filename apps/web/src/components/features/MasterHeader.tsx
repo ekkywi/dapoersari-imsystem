@@ -46,7 +46,6 @@ export function MasterHeader({ active, action, refreshKey = 0 }: MasterHeaderPro
     <>
       <PageHeader
         title="Master data"
-        lede="Bahan yang boleh disimpan, diminta dan dipakai di resep."
         actions={
           action ? (
             <Button disabled={action.disabled} onClick={action.onClick}>

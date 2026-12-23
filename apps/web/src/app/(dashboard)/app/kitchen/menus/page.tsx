@@ -299,7 +299,7 @@ export default function MenusPage() {
       <PageHeader
         kicker={<LocationTag location="kitchen" label="Pintu dapur" />}
         title="Resep / menu"
-        lede="Bahan yang terpakai untuk satu paket tiap menu. Akhir shift memakai resep ini untuk mengurangi stok dapur."
+        lede="Bahan yang terpakai untuk satu paket tiap menu."
         actions={
           canWrite ? (
             <Button disabled={loading || addBlockedReason !== undefined} onClick={openCreate}>
