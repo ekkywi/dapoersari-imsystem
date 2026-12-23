@@ -67,8 +67,8 @@ export default function LoginPage() {
     }
   }, [router]);
 
-  // Recheck until the service answers. A one-shot mount check stays Nonaktif
-  // after a failed first request even when /health is already healthy again.
+  // Use /api/v1/health: EasyPrivacy blocks onrender.com/health, which made
+  // Layanan stay Nonaktif. Recheck until the service answers.
   useEffect(() => {
     let alive = true;
     let inFlight = false;
@@ -86,7 +86,7 @@ export default function LoginPage() {
       if (!alive || inFlight) return;
       inFlight = true;
       try {
-        const h = await apiGet<{ status: string }>("/health");
+        const h = await apiGet<{ status: string }>("/api/v1/health");
         if (!alive) return;
         if (h.status === "ok") {
           setHealth("up");
