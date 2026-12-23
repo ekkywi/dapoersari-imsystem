@@ -67,14 +67,55 @@ export default function LoginPage() {
     }
   }, [router]);
 
-  // The service check moved here from the old landing page.
+  // Recheck until the service answers. A one-shot mount check stays Nonaktif
+  // after a failed first request even when /health is already healthy again.
   useEffect(() => {
     let alive = true;
-    apiGet<{ status: string }>("/health")
-      .then((h) => alive && setHealth(h.status === "ok" ? "up" : "down"))
-      .catch(() => alive && setHealth("down"));
+    let inFlight = false;
+    let timer: number | undefined;
+
+    const schedule = (ms: number) => {
+      if (!alive) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        void check();
+      }, ms);
+    };
+
+    const check = async () => {
+      if (!alive || inFlight) return;
+      inFlight = true;
+      try {
+        const h = await apiGet<{ status: string }>("/health");
+        if (!alive) return;
+        if (h.status === "ok") {
+          setHealth("up");
+          return;
+        }
+        setHealth("down");
+        schedule(3000);
+      } catch {
+        if (!alive) return;
+        setHealth("down");
+        schedule(3000);
+      } finally {
+        inFlight = false;
+      }
+    };
+
+    const recheck = () => {
+      if (document.visibilityState === "visible") void check();
+    };
+
+    void check();
+    document.addEventListener("visibilitychange", recheck);
+    window.addEventListener("pageshow", recheck);
+
     return () => {
       alive = false;
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", recheck);
+      window.removeEventListener("pageshow", recheck);
     };
   }, []);
 
