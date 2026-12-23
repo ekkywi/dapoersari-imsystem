@@ -178,7 +178,7 @@ export default function ItemsPage() {
           category_id: categoryId || null,
           min_stock: minNum,
         });
-        toastSuccess(`${name.trim()} ditambahkan. Stok awalnya 0.`);
+        toastSuccess(`${name.trim()} ditambahkan. Stok awal 0.`);
       } else if (drawer === "edit" && editing) {
         const body: Parameters<typeof warehouseApi.patchItem>[1] = {
           sku: skuNorm,
@@ -239,14 +239,14 @@ export default function ItemsPage() {
       {loadError ? (
         <InlineAlert
           role="alert"
-          title="Daftar item belum bisa dimuat"
+          title="Daftar item gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Coba lagi
             </Button>
           }
         >
-          {loadError}. Periksa koneksi Anda, lalu coba lagi.
+          {loadError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
@@ -261,7 +261,6 @@ export default function ItemsPage() {
               onChange={(e) => setQuery(e.target.value)}
             />
           </label>
-          {canWrite ? <p className="ds-card-hint">Klik baris untuk mengubah</p> : null}
         </div>
 
         {loading ? (
@@ -274,9 +273,9 @@ export default function ItemsPage() {
             <p className="ds-empty-text">
               {items.length === 0
                 ? noUnits
-                  ? "Buat satuan dulu, lalu tambahkan item pertama."
-                  : "Tambahkan item pertama untuk mulai mencatat persediaan."
-                : "Coba SKU, nama, atau kategori yang lain."}
+                  ? "Buat satuan dulu."
+                  : "Belum ada item."
+                : "Tidak ada yang cocok."}
             </p>
           </div>
         ) : (
@@ -362,9 +361,7 @@ export default function ItemsPage() {
         open={drawer !== null}
         title={drawer === "edit" ? "Edit item" : "Tambah item"}
         description={
-          drawer === "edit"
-            ? "Satuan tidak bisa diubah setelah item dibuat."
-            : "Langsung bisa dipakai di resep dan permintaan."
+          drawer === "edit" ? "Satuan terkunci setelah item dibuat." : "Item baru siap dipakai."
         }
         onClose={closeDrawer}
         onSubmit={() => void save()}
@@ -411,8 +408,8 @@ export default function ItemsPage() {
             {taken
               ? `Sudah dipakai ${taken.name}.`
               : drawer === "create"
-                ? "Disarankan dari nama. SKU tidak bisa dipakai dua kali."
-                : "SKU tidak bisa dipakai dua kali."}
+                ? "Unik. Disarankan dari nama."
+                : "SKU unik."}
           </span>
         </label>
 
@@ -462,7 +459,7 @@ export default function ItemsPage() {
             />
           </div>
           <span className="ds-field-hint">
-            Peringatan muncul saat stok sama dengan atau di bawah angka ini.
+            Batas peringatan.
           </span>
         </label>
 
@@ -479,7 +476,7 @@ export default function ItemsPage() {
             active={editing.is_active}
             noun="item"
             busy={saving}
-            consequence="Item tidak bisa dipilih di transaksi baru. Riwayat dan dokumen lama tetap ada."
+            consequence="Tidak bisa dipilih di transaksi baru. Riwayat tetap ada."
             onConfirm={() => void setActive(!editing.is_active)}
           />
         ) : null}

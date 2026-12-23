@@ -28,10 +28,10 @@ function explainMenuError(message: string): string {
   // The API answers 400 "data tidak valid" for a repeated ingredient or qty <= 0, and a bare
   // "gagal …" when the database refuses; neither says which line is wrong.
   if (message.startsWith("gagal") || message === "data tidak valid") {
-    return "Server menolak data ini. Periksa nama menu, bahan (satu bahan hanya sekali per resep) dan qty (harus lebih dari 0).";
+    return "Data ditolak. Cek nama, bahan unik, dan qty > 0.";
   }
   if (message === "data tidak ditemukan") {
-    return "Menu atau salah satu bahan tidak ditemukan. Muat ulang halaman, lalu coba lagi.";
+    return "Menu atau bahan tidak ditemukan. Muat ulang.";
   }
   return message;
 }
@@ -149,7 +149,7 @@ export default function MenusPage() {
         lines = (await kitchenApi.getMenu(m.id)).lines ?? [];
       } catch (e) {
         setOpenError(
-          `Resep ${m.name} belum bisa dimuat: ${e instanceof Error ? e.message : "gagal memuat"}. Coba lagi.`,
+          `Resep ${m.name} gagal dimuat: ${e instanceof Error ? e.message : "gagal memuat"}. Coba lagi.`,
         );
         return;
       }
@@ -198,7 +198,7 @@ export default function MenusPage() {
         ? `Menu ${sameName.name} sudah ada. Pakai nama lain.`
         : `Menu ${sameName.name} sudah ada tetapi nonaktif. Aktifkan menu itu atau pakai nama lain.`;
     }
-    if (rows.length === 0) return "Tambahkan minimal satu bahan.";
+    if (rows.length === 0) return "Minimal satu bahan.";
     for (let i = 0; i < rows.length; i++) {
       if (rows[i].item_id === "") return `Pilih bahan di baris ${i + 1}, atau hapus barisnya.`;
     }
@@ -288,18 +288,18 @@ export default function MenusPage() {
   const known = !loading && !(loadError && menus.length === 0);
   const noItems = canWrite && !loading && !loadError && activeItems.length === 0;
   const addBlockedReason = loadError
-    ? "Daftar menu belum bisa dimuat. Coba lagi dulu."
+    ? "Daftar menu gagal dimuat."
     : noItems
-      ? "Belum ada item aktif. Tambahkan item di Master data dulu."
+      ? "Belum ada item aktif."
       : undefined;
   const viewingLines = viewing ? (recipes[viewing.id] ?? []) : [];
 
   return (
     <div className="ds-screen">
       <PageHeader
-        kicker={<LocationTag location="kitchen" label="Pintu dapur" />}
+        kicker={<LocationTag location="kitchen" label="Dapur" />}
         title="Resep / menu"
-        lede="Bahan yang terpakai untuk satu paket tiap menu."
+        lede="Bahan per paket"
         actions={
           canWrite ? (
             <Button disabled={loading || addBlockedReason !== undefined} onClick={openCreate}>
@@ -313,19 +313,19 @@ export default function MenusPage() {
       {loadError ? (
         <InlineAlert
           role="alert"
-          title="Daftar menu belum bisa dimuat"
+          title="Daftar menu gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Coba lagi
             </Button>
           }
         >
-          {loadError}. Periksa koneksi Anda, lalu coba lagi.
+          {loadError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
       {openError ? (
-        <InlineAlert role="alert" title="Resep belum bisa dibuka">
+        <InlineAlert role="alert" title="Resep gagal dibuka">
           {openError}
         </InlineAlert>
       ) : null}
@@ -340,7 +340,7 @@ export default function MenusPage() {
             </Button>
           }
         >
-          Resep sebagian menu belum bisa dimuat, jadi kolom bahan di bawah ada yang kosong.
+          Sebagian resep gagal dimuat. Kolom bahan bisa kosong.
         </InlineAlert>
       ) : null}
 
@@ -366,9 +366,6 @@ export default function MenusPage() {
                 onChange={(e) => setQuery(e.target.value)}
               />
             </label>
-            <p className="ds-card-hint">
-              {canWrite ? "Klik baris untuk mengubah resep" : "Klik baris untuk melihat resep"}
-            </p>
           </div>
         </div>
 
@@ -379,7 +376,7 @@ export default function MenusPage() {
         ) : loadError && menus.length === 0 ? (
           <div className="ds-empty">
             <p className="ds-empty-title">Daftar belum tersedia</p>
-            <p className="ds-empty-text">Gunakan “Coba lagi” di atas setelah koneksi pulih.</p>
+            <p className="ds-empty-text">Coba lagi.</p>
           </div>
         ) : visible.length === 0 ? (
           <div className="ds-empty">
@@ -387,11 +384,7 @@ export default function MenusPage() {
               {menus.length === 0 ? "Belum ada menu" : "Tidak ada yang cocok"}
             </p>
             <p className="ds-empty-text">
-              {menus.length === 0
-                ? canWrite
-                  ? "Tambahkan menu pertama beserta bahan per paketnya. Menu dipakai di Akhir shift dan Ajukan permintaan."
-                  : "Belum ada menu yang dibuat."
-                : "Ubah filter atau kata kunci pencarian."}
+              {menus.length === 0 ? "Belum ada menu." : "Tidak ada yang cocok."}
             </p>
           </div>
         ) : (
@@ -457,7 +450,7 @@ export default function MenusPage() {
       <EntityDrawer
         open={drawer !== null}
         title={drawer === "edit" ? "Edit menu / resep" : "Tambah menu"}
-        description="Nama menu dan bahan yang terpakai untuk satu paket."
+        description="Nama menu dan bahan per paket"
         onClose={closeDrawer}
         onSubmit={() => void save()}
         submitLabel={drawer === "edit" ? "Simpan perubahan" : "Simpan menu"}
@@ -540,7 +533,7 @@ export default function MenusPage() {
             active={editing.is_active}
             noun="menu"
             busy={saving}
-            consequence="Menu tidak muncul lagi di Akhir shift dan Ajukan permintaan baru. Dokumen lama tetap ada."
+            consequence="Tidak muncul di Akhir shift dan permintaan baru. Dokumen lama tetap ada."
             onConfirm={() => void setActive(!editing.is_active)}
           />
         ) : null}
@@ -549,7 +542,7 @@ export default function MenusPage() {
       <Drawer
         open={viewing !== null}
         title={viewing?.name ?? "Resep"}
-        description="Bahan yang terpakai untuk satu paket."
+        description="Bahan per paket"
         onClose={() => setViewing(null)}
       >
         {viewingLines.length === 0 ? (

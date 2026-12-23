@@ -47,13 +47,13 @@ const BUSY_LABEL: Record<ActionKey, string> = {
 function statusFootnote(status: string): string {
   switch (status) {
     case "submitted":
-      return "Status: diajukan. Menunggu persetujuan gudang.";
+      return "Diajukan · menunggu gudang";
     case "approved":
-      return "Status: disetujui. Menunggu pengiriman dari gudang.";
+      return "Disetujui · menunggu kirim";
     case "transferred":
-      return "Status: ditransfer. Menunggu konfirmasi terima dapur.";
+      return "Dikirim · menunggu terima dapur";
     case "received":
-      return "Status: diterima. Persediaan dapur sudah bertambah.";
+      return "Diterima · stok dapur bertambah";
     case "rejected":
       return "Status: ditolak.";
     default:
@@ -65,14 +65,14 @@ function statusFootnote(status: string): string {
 function explainActionError(message: string): { title: string; body: string } {
   if (message.includes("tidak mencukupi")) {
     return {
-      title: "Stok gudang tidak cukup untuk mengirim",
-      body: "Stok gudang berubah sejak halaman ini dibuka. Muat ulang untuk melihat stok terbaru, atau catat persediaan masuk dulu.",
+      title: "Stok gudang tidak cukup",
+      body: "Stok berubah. Muat ulang atau catat persediaan masuk.",
     };
   }
   if (message.includes("status permintaan tidak sesuai")) {
     return {
       title: "Status permintaan sudah berubah",
-      body: "Dokumen ini mungkin sudah diproses orang lain. Muat ulang untuk melihat keadaan terbarunya.",
+      body: "Muat ulang.",
     };
   }
   return { title: "Aksi belum berhasil", body: message };
@@ -255,7 +255,7 @@ function StockRequestDetailContent() {
       <div className="ds-screen">
         <InlineAlert
           role="alert"
-          title="Dokumen permintaan tidak bisa dimuat"
+          title="Dokumen gagal dimuat"
           actions={
             <>
               <Button size="sm" variant="secondary" onClick={() => void load()}>
@@ -267,8 +267,7 @@ function StockRequestDetailContent() {
             </>
           }
         >
-          {loadError ?? "Permintaan tidak ditemukan"}. Bisa jadi dokumennya sudah dihapus atau
-          tautannya keliru.
+          {loadError ?? "Permintaan tidak ditemukan"}.
         </InlineAlert>
       </div>
     );
@@ -290,8 +289,8 @@ function StockRequestDetailContent() {
       : showWarehouseUi && req.status === "approved"
         ? !stockReady
           ? stockState === "loading"
-            ? "Memeriksa stok gudang sebelum bisa dikirim…"
-            : "Belum bisa dikirim: stok gudang belum berhasil dimuat."
+            ? "Memeriksa stok gudang…"
+            : "Belum bisa dikirim: stok gudang gagal dimuat."
           : blockTransfer
             ? `Belum bisa dikirim: ${shortageTitle(short)}. Catat persediaan masuk dulu.`
             : "Mengirim mengurangi stok gudang."
@@ -445,15 +444,14 @@ function StockRequestDetailContent() {
         {isOpen && stockState === "error" ? (
           <InlineAlert
             tone="warn"
-            title="Perbandingan dengan stok gudang belum tersedia"
+            title="Stok gudang gagal dimuat"
             actions={
               <Button size="sm" variant="secondary" onClick={() => void load()}>
                 Muat ulang
               </Button>
             }
           >
-            Stok gudang tidak berhasil dimuat, jadi kolom stok di bawah tidak bisa dipercaya.
-            Jangan kirim sebelum perbandingannya muncul.
+            Kolom stok belum akurat. Jangan kirim dulu.
           </InlineAlert>
         ) : null}
 
@@ -471,9 +469,9 @@ function StockRequestDetailContent() {
             {shortList}
             {showWarehouseUi
               ? req.status === "submitted"
-                ? "Anda tetap bisa menyetujui, tapi pengiriman akan ditolak sampai stoknya cukup. Catat persediaan masuk dulu, atau tolak dan minta dapur mengurangi paket."
-                : "Pengiriman ke dapur ditahan sampai stoknya cukup. Catat persediaan masuk dulu."
-              : "Gudang belum bisa mengirim semua bahan sampai stoknya cukup. Hubungi gudang bila kebutuhannya mendesak."}
+                ? "Setuju boleh. Kirim menunggu stok cukup, atau tolak."
+                : "Kirim ditahan sampai stok cukup."
+              : "Gudang belum bisa kirim semua bahan."}
           </InlineAlert>
         ) : null}
 
@@ -505,7 +503,7 @@ function StockRequestDetailContent() {
             <label className="ds-field">
               <span>
                 Alasan{" "}
-                <span className="ds-field-hint">Wajib. Alasan ini akan dibaca dapur.</span>
+                <span className="ds-field-hint">Wajib</span>
               </span>
               <textarea
                 ref={reasonRef}
@@ -548,14 +546,14 @@ function StockRequestDetailContent() {
             <div className="ds-card-head">
               <h2 id="lines-title" className="ds-card-title">
                 Rincian bahan{" "}
-                <span className="ds-card-title-sub">· {lines.length} baris, sudah digabung</span>
+                <span className="ds-card-title-sub">· {lines.length} baris</span>
               </h2>
               <p className="ds-card-hint">
                 {showStockCols
-                  ? "Dibandingkan dengan stok gudang saat ini"
+                  ? "vs stok gudang saat ini"
                   : isOpen && stockState === "loading"
                     ? "Memuat stok gudang…"
-                    : "Isi dikunci saat permintaan diajukan"}
+                    : "Isi dikunci saat diajukan"}
               </p>
             </div>
             <div className="ds-table-wrap">
@@ -638,7 +636,7 @@ function StockRequestDetailContent() {
                 ))
               ) : (
                 <p className="ds-side-text">
-                  Tanpa paket menu. Permintaan ini langsung per item, {lines.length} baris.
+                  Tanpa paket menu · {lines.length} baris item
                 </p>
               )}
             </section>

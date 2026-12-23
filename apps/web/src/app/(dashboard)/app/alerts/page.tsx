@@ -98,7 +98,7 @@ function AlertsContent() {
     <div className="ds-screen">
       <PageHeader
         title="Peringatan persediaan"
-        lede="Daftar item dengan stok dibawah batas minimal."
+        lede="Stok ≤ minimum"
         actions={
           <LinkButton href="/app" variant="secondary">
             Ringkasan
@@ -128,14 +128,14 @@ function AlertsContent() {
       {loadError ? (
         <InlineAlert
           role="alert"
-          title="Peringatan belum bisa dimuat"
+          title="Peringatan gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Coba lagi
             </Button>
           }
         >
-          {loadError}. Periksa koneksi Anda, lalu coba lagi.
+          {loadError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
@@ -169,7 +169,7 @@ function AlertsContent() {
         ) : loadError && rows.length === 0 ? (
           <div className="ds-empty">
             <p className="ds-empty-title">Daftar belum tersedia</p>
-            <p className="ds-empty-text">Gunakan “Coba lagi” di atas setelah koneksi pulih.</p>
+            <p className="ds-empty-text">Coba lagi.</p>
           </div>
         ) : visible.length === 0 ? (
           <div className="ds-empty">
@@ -178,8 +178,8 @@ function AlertsContent() {
             </p>
             <p className="ds-empty-text">
               {inLocation.length === 0
-                ? "Semua item di lokasi ini masih di atas batas minimum."
-                : "Ubah filter atau kata kunci pencarian."}
+                ? "Semua item di atas minimum."
+                : "Tidak ada yang cocok."}
             </p>
           </div>
         ) : (

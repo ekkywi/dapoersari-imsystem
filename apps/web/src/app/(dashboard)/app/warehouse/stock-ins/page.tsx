@@ -156,22 +156,22 @@ export default function StockInsPage() {
   return (
     <div className="ds-screen">
       <PageHeader
-        kicker={<LocationTag location="warehouse" label="Pintu gudang" />}
+        kicker={<LocationTag location="warehouse" label="Gudang" />}
         title="Persediaan masuk"
-        lede="Catat stok masuk dari pemasok."
+        lede="Penerimaan dari pemasok"
       />
 
       {loadError ? (
         <InlineAlert
           role="alert"
-          title="Data persediaan masuk belum bisa dimuat"
+          title="Persediaan masuk gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Coba lagi
             </Button>
           }
         >
-          {loadError}. Periksa koneksi Anda, lalu coba lagi.
+          {loadError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
@@ -247,7 +247,7 @@ export default function StockInsPage() {
 
             {expiredPast ? (
               <InlineAlert tone="warn" title="Tanggal kedaluwarsa sudah lewat">
-                Pastikan barang ini memang boleh diterima dan disimpan.
+                Tanggal sudah lewat.
               </InlineAlert>
             ) : null}
 
@@ -269,12 +269,12 @@ export default function StockInsPage() {
                   {unit}
                 </span>
               ) : (
-                <span className="ds-muted-text">Pilih item dulu</span>
+                <span className="ds-muted-text">Pilih item</span>
               )}
             </div>
 
             <label className="ds-field ds-field-sm">
-              Catatan <span className="ds-field-hint">Opsional, misalnya nomor nota pemasok</span>
+              Catatan <span className="ds-field-hint">Opsional</span>
               <input
                 className="ds-input"
                 type="text"
@@ -286,7 +286,7 @@ export default function StockInsPage() {
 
             {saveError ? (
               <InlineAlert role="alert" title="Penerimaan belum tercatat">
-                {saveError}. Isian Anda masih ada, coba simpan lagi.
+                {saveError}. Coba simpan lagi.
               </InlineAlert>
             ) : null}
 
@@ -316,8 +316,8 @@ export default function StockInsPage() {
           </form>
         ) : (
           <div className="ds-receipt-note">
-            <InlineAlert tone="info" title="Hanya Admin Gudang yang bisa mencatat penerimaan">
-              Anda masih bisa melihat penerimaan terbaru dan mencetak berita acaranya.
+            <InlineAlert tone="info" title="Hanya Admin Gudang">
+              Mode lihat. Berita acara tetap bisa dicetak.
             </InlineAlert>
           </div>
         )}
@@ -349,8 +349,8 @@ export default function StockInsPage() {
               </p>
               <p className="ds-empty-text">
                 {query.trim()
-                  ? "Coba nama item, pemasok, atau nomor dokumen yang lain."
-                  : "Penerimaan yang dicatat muncul di sini."}
+                  ? "Tidak ada yang cocok."
+                  : "Belum ada penerimaan."}
               </p>
             </div>
           ) : (

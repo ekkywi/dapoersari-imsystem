@@ -18,7 +18,7 @@ export function LocationShape({
 
 type LocationTagProps = {
   location: Location;
-  /** Overrides the default "Gudang" / "Dapur", e.g. "Pintu gudang". */
+  /** Overrides the default "Gudang" / "Dapur". */
   label?: string;
   /** `sm` = 12px, for tight rows; `md` = 13px, for page content. */
   size?: "sm" | "md";

@@ -153,7 +153,7 @@ export function StockTable({ location }: { location: Location }) {
     <div className="ds-screen">
       <PageHeader
         title="Persediaan"
-        lede="Saldo per item. Garis tipis di bar adalah batas minimum."
+        lede="Saldo per item. Batas = minimum."
         actions={
           <>
             <LocationSwitch
@@ -171,29 +171,28 @@ export function StockTable({ location }: { location: Location }) {
       {loadError ? (
         <InlineAlert
           role="alert"
-          title="Persediaan belum bisa dimuat"
+          title="Persediaan gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Coba lagi
             </Button>
           }
         >
-          {loadError}. Periksa koneksi Anda, lalu coba lagi.
+          {loadError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
       {transitError ? (
         <InlineAlert
           tone="warn"
-          title="Angka “Di jalan” belum bisa dihitung"
+          title="Angka di jalan gagal dihitung"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Muat ulang
             </Button>
           }
         >
-          Status dapur di bawah memakai stok yang ada saja, jadi bisa tampak lebih kurang dari
-          sebenarnya.
+          Status dapur memakai stok di tangan saja.
         </InlineAlert>
       ) : null}
 
@@ -222,8 +221,7 @@ export function StockTable({ location }: { location: Location }) {
 
         {kitchen ? (
           <p className="ds-strip ds-strip-kitchen">
-            Status dapur ikut menghitung barang yang sudah dikirim gudang tapi belum dikonfirmasi
-            diterima.
+            Status dapur termasuk kiriman yang belum dikonfirmasi.
           </p>
         ) : null}
 
@@ -238,8 +236,8 @@ export function StockTable({ location }: { location: Location }) {
             </p>
             <p className="ds-empty-text">
               {rows.length === 0
-                ? "Tambahkan item di Master data, lalu catat persediaan masuknya."
-                : "Ubah filter atau kata kunci pencarian."}
+                ? "Belum ada persediaan."
+                : "Tidak ada yang cocok."}
             </p>
           </div>
         ) : (

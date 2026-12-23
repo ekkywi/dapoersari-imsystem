@@ -129,14 +129,14 @@ export default function UnitsPage() {
       {loadError ? (
         <InlineAlert
           role="alert"
-          title="Daftar satuan belum bisa dimuat"
+          title="Daftar satuan gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Coba lagi
             </Button>
           }
         >
-          {loadError}. Periksa koneksi Anda, lalu coba lagi.
+          {loadError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
@@ -151,7 +151,6 @@ export default function UnitsPage() {
               onChange={(e) => setQuery(e.target.value)}
             />
           </label>
-          {canWrite ? <p className="ds-card-hint">Klik baris untuk mengubah</p> : null}
         </div>
 
         {loading ? (
@@ -162,9 +161,7 @@ export default function UnitsPage() {
           <div className="ds-empty">
             <p className="ds-empty-title">{units.length === 0 ? "Belum ada satuan" : "Tidak ada yang cocok"}</p>
             <p className="ds-empty-text">
-              {units.length === 0
-                ? "Satuan dibutuhkan sebelum item bisa dibuat, misalnya kg, l, atau btr."
-                : "Coba kode atau nama yang lain."}
+              {units.length === 0 ? "Satuan wajib sebelum item." : "Tidak ada yang cocok."}
             </p>
           </div>
         ) : (
@@ -206,7 +203,7 @@ export default function UnitsPage() {
       <EntityDrawer
         open={drawer !== null}
         title={drawer === "edit" ? "Edit satuan" : "Tambah satuan"}
-        description="Kode tampil di samping setiap angka persediaan."
+        description="Kode satuan stok"
         onClose={closeDrawer}
         onSubmit={() => void save()}
         submitLabel={drawer === "edit" ? "Simpan perubahan" : "Simpan satuan"}
@@ -226,7 +223,7 @@ export default function UnitsPage() {
             onChange={(e) => setCode(e.target.value)}
           />
           <span className={taken ? "ds-field-hint ds-note-danger" : "ds-field-hint"}>
-            {taken ? `Sudah dipakai satuan ${taken.name}.` : "Singkatan pendek, misalnya kg, l, btr."}
+            {taken ? `Sudah dipakai satuan ${taken.name}.` : "Contoh: kg, l, btr."}
           </span>
         </label>
         <label className="ds-field ds-field-sm">

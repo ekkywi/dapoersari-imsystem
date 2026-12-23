@@ -155,7 +155,7 @@ function HistoryContent() {
     <div className="ds-screen">
       <PageHeader
         title="Riwayat"
-        lede="Setiap perubahan stok dan catatan aktivitas"
+        lede="Mutasi stok dan aktivitas"
       />
 
       <Tabs
@@ -175,14 +175,14 @@ function HistoryContent() {
       {loadError ? (
         <InlineAlert
           role="alert"
-          title="Riwayat belum bisa dimuat"
+          title="Riwayat gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Coba lagi
             </Button>
           }
         >
-          {loadError}. Periksa koneksi Anda, lalu coba lagi.
+          {loadError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
@@ -217,7 +217,7 @@ function HistoryContent() {
               ]}
             />
           ) : (
-            <p className="ds-card-hint">Log ini mencatat akhir shift dan opname. Perubahan stok lain ada di tab Mutasi persediaan.</p>
+            <p className="ds-card-hint">Akhir shift dan opname</p>
           )}
           <div className="ds-toolbar-group">
             <label className="ds-search">
@@ -242,7 +242,7 @@ function HistoryContent() {
         ) : loadError && rows.length === 0 ? (
           <div className="ds-empty">
             <p className="ds-empty-title">Riwayat belum tersedia</p>
-            <p className="ds-empty-text">Gunakan “Coba lagi” di atas setelah koneksi pulih.</p>
+            <p className="ds-empty-text">Coba lagi.</p>
           </div>
         ) : rows.length === 0 ? (
           <div className="ds-empty">
@@ -251,16 +251,14 @@ function HistoryContent() {
             </p>
             <p className="ds-empty-text">
               {tab === "stock"
-                ? itemId || location
-                  ? "Belum ada perubahan stok untuk filter ini."
-                  : "Perubahan stok muncul di sini setelah persediaan masuk, transfer, akhir shift atau opname."
-                : "Aksi seperti akhir shift dan opname akan tercatat di sini."}
+                ? "Belum ada mutasi."
+                : "Belum ada aktivitas."}
             </p>
           </div>
         ) : visibleCount === 0 ? (
           <div className="ds-empty">
             <p className="ds-empty-title">Tidak ada yang cocok</p>
-            <p className="ds-empty-text">Ubah kata kunci pencarian.</p>
+            <p className="ds-empty-text">Tidak ada yang cocok.</p>
           </div>
         ) : tab === "stock" ? (
           <div className="ds-table-wrap">
@@ -366,7 +364,7 @@ function HistoryContent() {
             {query.trim()
               ? `${visibleCount} dari ${rows.length} entri yang dimuat.`
               : rows.length >= LIMIT
-                ? `Hanya ${LIMIT} entri terbaru yang dimuat. Yang lebih lama belum bisa ditampilkan di sini.`
+                ? `${LIMIT} entri terbaru.`
                 : `${rows.length} entri.`}
           </p>
         ) : null}

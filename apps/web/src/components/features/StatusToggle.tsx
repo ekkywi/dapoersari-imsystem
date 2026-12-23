@@ -38,7 +38,7 @@ export function StatusToggle({ active, noun, consequence, busy, onConfirm }: Sta
       {confirming ? (
         <div className="ds-status-confirm" role="group" aria-label={`Konfirmasi ubah status ${noun}`}>
           <span>
-            {active ? consequence : `Ini akan bisa dipilih lagi di transaksi baru.`}
+            {active ? consequence : "Bisa dipakai lagi di transaksi baru."}
           </span>
           <div className="ds-actions-end">
             <Button size="sm" variant="secondary" onClick={() => setConfirming(false)}>

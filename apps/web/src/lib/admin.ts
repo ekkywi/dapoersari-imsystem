@@ -42,17 +42,17 @@ export const ROLE_OPTIONS = [
   {
     value: Role.SuperAdmin,
     label: "Super Admin",
-    description: "Semua menu, termasuk mengelola pengguna.",
+    description: "Semua menu, termasuk Pengguna",
   },
   {
     value: Role.AdminGudang,
     label: "Admin Gudang",
-    description: "Master data, persediaan masuk, setujui dan kirim permintaan, opname gudang.",
+    description: "Master, masuk, permintaan, opname gudang",
   },
   {
     value: Role.AdminKitchen,
     label: "Admin Dapur",
-    description: "Resep, ajukan dan terima permintaan, akhir shift, opname dapur.",
+    description: "Resep, permintaan, akhir shift, opname dapur",
   },
 ] as const;
 

@@ -139,14 +139,14 @@ export default function SuppliersPage() {
       {loadError ? (
         <InlineAlert
           role="alert"
-          title="Daftar pemasok belum bisa dimuat"
+          title="Daftar pemasok gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Coba lagi
             </Button>
           }
         >
-          {loadError}. Periksa koneksi Anda, lalu coba lagi.
+          {loadError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
@@ -161,7 +161,6 @@ export default function SuppliersPage() {
               onChange={(e) => setQuery(e.target.value)}
             />
           </label>
-          {canWrite ? <p className="ds-card-hint">Klik baris untuk mengubah</p> : null}
         </div>
 
         {loading ? (
@@ -174,9 +173,7 @@ export default function SuppliersPage() {
               {suppliers.length === 0 ? "Belum ada pemasok" : "Tidak ada yang cocok"}
             </p>
             <p className="ds-empty-text">
-              {suppliers.length === 0
-                ? "Pemasok dipilih saat mencatat persediaan masuk. Boleh dikosongkan."
-                : "Coba nama, telepon, atau catatan yang lain."}
+              {suppliers.length === 0 ? "Belum ada pemasok." : "Tidak ada yang cocok."}
             </p>
           </div>
         ) : (
@@ -222,7 +219,7 @@ export default function SuppliersPage() {
       <EntityDrawer
         open={drawer !== null}
         title={drawer === "edit" ? "Edit pemasok" : "Tambah pemasok"}
-        description="Nama dan kontak. Dipilih saat mencatat persediaan masuk."
+        description="Nama dan kontak pemasok"
         onClose={closeDrawer}
         onSubmit={() => void save()}
         submitLabel={drawer === "edit" ? "Simpan perubahan" : "Simpan pemasok"}
@@ -251,7 +248,7 @@ export default function SuppliersPage() {
           />
         </label>
         <label className="ds-field ds-field-sm">
-          Catatan <span className="ds-field-hint">Opsional, misalnya hari kirim</span>
+          Catatan <span className="ds-field-hint">Opsional</span>
           <input
             className="ds-input"
             type="text"
@@ -266,7 +263,7 @@ export default function SuppliersPage() {
             active={editing.is_active}
             noun="pemasok"
             busy={saving}
-            consequence="Pemasok tidak muncul lagi di pilihan persediaan masuk. Dokumen lama tetap mencatat namanya."
+            consequence="Tidak muncul di persediaan masuk. Dokumen lama tetap ada."
             onConfirm={() => void setActive(!editing.is_active)}
           />
         ) : null}

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type PageHeaderProps = {
-  /** Location tag ("Pintu gudang") or a date. 13px, muted unless it is a LocationTag. */
+  /** Location tag ("Gudang") or a date. 13px, muted unless it is a LocationTag. */
   kicker?: ReactNode;
   title: ReactNode;
   /** Sits next to the title, e.g. a StatusChip on a document page. */

@@ -24,11 +24,11 @@ import { toastSuccess } from "@/lib/toast";
 /** The API refuses two things with the same bare 403; say which ones. */
 function explainUserError(message: string): string {
   if (message.includes("aksi tidak diizinkan")) {
-    return "Aksi ini ditolak. Anda tidak bisa menonaktifkan akun sendiri, dan harus selalu ada satu Super Admin yang aktif.";
+    return "Tidak bisa menonaktifkan akun sendiri. Minimal satu Super Admin aktif.";
   }
   if (message.includes("email sudah terpakai")) return "Email ini sudah dipakai akun lain.";
   if (message.includes("input tidak valid") || message.includes("data tidak valid")) {
-    return "Server menolak isiannya. Periksa nama, email, dan panjang kata sandi (minimal 8 karakter).";
+    return "Isian ditolak. Cek nama, email, dan kata sandi (min. 8).";
   }
   return message;
 }
@@ -136,9 +136,8 @@ function UserPanel({
         <RoleRadioGroup name="role" value={role} onChange={setRole} />
 
         {selfDemote ? (
-          <InlineAlert tone="warn" title="Anda akan kehilangan akses ke halaman ini">
-            Peran Anda sendiri diturunkan dari Super Admin. Setelah disimpan, menu Pengguna tidak
-            terbuka lagi untuk Anda.
+          <InlineAlert tone="warn" title="Akses Pengguna akan hilang">
+            Peran turun dari Super Admin. Menu Pengguna tertutup setelah disimpan.
           </InlineAlert>
         ) : null}
 
@@ -157,7 +156,7 @@ function UserPanel({
             active={user.is_active}
             noun="akun"
             busy={saving}
-            consequence="Akun ini tidak bisa masuk lagi. Riwayat stok yang merujuk ke akun ini tetap ada."
+            consequence="Akun tidak bisa masuk. Riwayat stok tetap ada."
             onConfirm={() => void setActive(!user.is_active)}
           />
         )}
@@ -318,14 +317,14 @@ export default function AdminUsersPage() {
       <div className="ds-screen">
         <InlineAlert
           tone="info"
-          title="Hanya Super Admin yang bisa mengelola pengguna"
+          title="Hanya Super Admin"
           actions={
             <LinkButton size="sm" variant="secondary" href="/app">
               Ke ringkasan
             </LinkButton>
           }
         >
-          Peran Anda tidak punya akses ke halaman ini.
+          Halaman Pengguna tertutup untuk peran ini.
         </InlineAlert>
       </div>
     );
@@ -337,7 +336,7 @@ export default function AdminUsersPage() {
     <div className="ds-screen">
       <PageHeader
         title="Pengguna"
-        lede="Kelola akses dan peran pengguna. Nonaktifkan akun yang tidak digunakan."
+        lede="Akun, peran, status"
         actions={
           loadError?.missing ? undefined : <Button onClick={openCreate}>Tambah pengguna</Button>
         }
@@ -347,27 +346,26 @@ export default function AdminUsersPage() {
         loadError.missing ? (
           <InlineAlert
             tone="warn"
-            title="Fitur pengguna belum aktif di server."
+            title="Rute pengguna belum aktif"
             actions={
               <Button size="sm" variant="secondary" onClick={() => void load()}>
                 Coba lagi
               </Button>
             }
           >
-            Server tidak mengenali rute pengguna. Minta pemilik backend mengaktifkannya, lalu muat
-            ulang halaman ini.
+            Server belum menyediakan rute pengguna.
           </InlineAlert>
         ) : (
           <InlineAlert
             role="alert"
-            title="Daftar pengguna belum bisa dimuat"
+            title="Daftar pengguna gagal dimuat"
             actions={
               <Button size="sm" variant="secondary" onClick={() => void load()}>
                 Coba lagi
               </Button>
             }
           >
-            {loadError.message}. Periksa koneksi Anda, lalu coba lagi.
+            {loadError.message}. Coba lagi.
           </InlineAlert>
         )
       ) : null}
@@ -385,7 +383,7 @@ export default function AdminUsersPage() {
             ) : rows.length === 0 ? (
               <div className="ds-empty">
                 <p className="ds-empty-title">Belum ada pengguna</p>
-                <p className="ds-empty-text">Tambahkan akun pertama untuk staf gudang atau dapur.</p>
+                <p className="ds-empty-text">Belum ada akun.</p>
               </div>
             ) : (
               <ul className="ds-user-list">
@@ -436,8 +434,7 @@ export default function AdminUsersPage() {
           ) : (
             <aside className="ds-card ds-user-panel is-empty" aria-label="Detail pengguna">
               <p className="ds-card-hint">
-                Pilih pengguna di daftar untuk mengubah nama, peran, status, atau mengatur ulang
-                kata sandinya.
+                Pilih pengguna.
               </p>
             </aside>
           )}
@@ -447,7 +444,7 @@ export default function AdminUsersPage() {
       <EntityDrawer
         open={creating}
         title="Tambah pengguna"
-        description="Akun login dan peran. Sampaikan kata sandinya langsung ke orangnya."
+        description="Akun, peran, kata sandi awal"
         onClose={() => setCreating(false)}
         onSubmit={() => void create()}
         submitLabel="Simpan pengguna"

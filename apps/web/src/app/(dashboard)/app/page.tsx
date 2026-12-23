@@ -312,7 +312,7 @@ export default function DashboardPage() {
           title: "Akhir shift hari ini belum dicatat",
           sub: `${
             last ? `Catatan terakhir ${formatDateOnly(last.closing_date)}` : "Belum ada akhir shift yang dicatat"
-          } · stok dapur belum dikurangi pemakaian hari ini`,
+          } · stok dapur belum dikurangi`,
           href: "/app/kitchen/closings",
           cta: "Tutup shift",
         });
@@ -361,13 +361,11 @@ export default function DashboardPage() {
         title="Ringkasan"
         lede={
           actionsLoading ? (
-            "Memeriksa apa yang menunggu Anda…"
+            "Memuat antrian…"
           ) : rows.length > 0 ? (
-            <>
-              Ada <strong>{rows.length} hal</strong> yang menunggu Anda hari ini.
-            </>
+            `${rows.length} antrian belum selesai`
           ) : (
-            "Tidak ada yang menunggu Anda hari ini."
+            "Tidak ada antrian"
           )
         }
         actions={
@@ -385,28 +383,28 @@ export default function DashboardPage() {
       {summaryError ? (
         <InlineAlert
           role="alert"
-          title="Ringkasan belum bisa dimuat"
+          title="Ringkasan gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => role !== null && void load(role)}>
               Coba lagi
             </Button>
           }
         >
-          {summaryError}. Periksa koneksi Anda, lalu coba lagi.
+          {summaryError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
       {actionsError ? (
         <InlineAlert
           tone="warn"
-          title="Sebagian daftar tindakan belum bisa dimuat"
+          title="Sebagian antrian gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => role !== null && void load(role)}>
               Muat ulang
             </Button>
           }
         >
-          Daftar di bawah mungkin kurang lengkap. Buka menu masing-masing untuk memastikan.
+          Antrian mungkin tidak lengkap.
         </InlineAlert>
       ) : null}
 
@@ -416,12 +414,12 @@ export default function DashboardPage() {
             <h2 id="todo-title" className="ds-card-title">
               Perlu tindakan
             </h2>
-            <p className="ds-card-hint">Diurutkan dari yang paling lama menunggu</p>
+            <p className="ds-card-hint">Terlama di atas</p>
           </div>
           {actionsLoading ? (
             <p className="ds-todo-empty">Memuat…</p>
           ) : rows.length === 0 ? (
-            <p className="ds-todo-empty">Semua beres untuk saat ini.</p>
+            <p className="ds-todo-empty">Kosong</p>
           ) : (
             <ul className="ds-todo-list">
               {rows.map((row, i) => (
@@ -447,16 +445,16 @@ export default function DashboardPage() {
         <section className="ds-tiles" aria-label="Kondisi persediaan">
           <Tile
             href={keys?.has("stocks") ? "/app/warehouse/stocks" : undefined}
-            label="Gudang di bawah minimum"
+            label="Gudang ≤ minimum"
             value={summary.warehouse_low_stock}
-            sub={critical > 0 ? `${critical} kritis` : "tidak ada yang kritis"}
+            sub={critical > 0 ? `${critical} kritis` : "0 kritis"}
             danger={critical > 0}
           />
           <Tile
             href={keys?.has("kitchen-stocks") ? "/app/kitchen/stocks" : undefined}
-            label="Dapur di bawah minimum"
+            label="Dapur ≤ minimum"
             value={summary.kitchen_low_stock}
-            sub="sudah termasuk kiriman di jalan"
+            sub="termasuk di jalan"
           />
           <Tile
             href={role && canAccessStockRequests(role) ? `/app/stock-requests?focus=${queueFocus}` : undefined}
@@ -466,7 +464,7 @@ export default function DashboardPage() {
           />
           <Tile
             href={keys?.has("items") ? "/app/warehouse/items" : keys?.has("menus") ? "/app/kitchen/menus" : undefined}
-            label="Katalog aktif"
+            label="Item aktif"
             value={summary.active_items}
             sub={`item · ${summary.active_menus} menu aktif`}
           />
@@ -477,18 +475,18 @@ export default function DashboardPage() {
         <section className="ds-card" aria-labelledby="low-title">
           <div className="ds-todo-head">
             <h2 id="low-title" className="ds-card-title">
-              Stok paling tipis
+              Mendekati minimum
             </h2>
             <Link className="ds-link" href="/app/alerts">
               Semua peringatan
             </Link>
           </div>
           {alertsError ? (
-            <p className="ds-todo-empty">Daftar stok tipis belum bisa dimuat.</p>
+            <p className="ds-todo-empty">Stok minimum gagal dimuat.</p>
           ) : alerts === null ? (
             <p className="ds-todo-empty">Memuat…</p>
           ) : tipis.length === 0 ? (
-            <p className="ds-todo-empty">Semua item di atas batas minimum.</p>
+            <p className="ds-todo-empty">Semua item di atas minimum.</p>
           ) : (
             <ul className="ds-mini-list">
               {tipis.map((a) => {
@@ -529,7 +527,7 @@ export default function DashboardPage() {
             </Link>
           </div>
           {historyError ? (
-            <p className="ds-todo-empty">Riwayat mutasi belum bisa dimuat.</p>
+            <p className="ds-todo-empty">Mutasi gagal dimuat.</p>
           ) : history === null ? (
             <p className="ds-todo-empty">Memuat…</p>
           ) : history.length === 0 ? (

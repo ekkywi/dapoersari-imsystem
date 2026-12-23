@@ -28,7 +28,7 @@ export function normalizeSku(raw: string): string {
 /** The API answers a unique-constraint hit with a bare 500; say what is most likely wrong. */
 export function explainMasterError(message: string, noun: string): string {
   if (message.startsWith("gagal")) {
-    return `Server menolak data ini. Kemungkinan ${noun} sudah dipakai atau ada isian yang tidak valid.`;
+    return `Isian ditolak. Cek ${noun} unik dan data wajib.`;
   }
   return message;
 }

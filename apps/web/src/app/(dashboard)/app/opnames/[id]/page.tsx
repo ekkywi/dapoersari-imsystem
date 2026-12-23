@@ -40,13 +40,13 @@ function explainConfirmError(message: string): { title: string; body: string } {
   if (message.includes("status opname tidak sesuai")) {
     return {
       title: "Opname ini sudah diproses",
-      body: "Dokumen ini sudah dikonfirmasi atau dibatalkan oleh orang lain. Muat ulang untuk melihat keadaan terbarunya.",
+      body: "Dokumen sudah diproses. Muat ulang.",
     };
   }
   if (message.includes("akses ditolak")) {
     return {
-      title: "Peran Anda tidak bisa mengonfirmasi opname ini",
-      body: "Opname gudang dikonfirmasi Admin Gudang, opname dapur oleh Admin Dapur. Super Admin bisa keduanya.",
+      title: "Peran ini tidak bisa konfirmasi",
+      body: "Opname gudang: Admin Gudang. Opname dapur: Admin Dapur. Super Admin: keduanya.",
     };
   }
   return { title: "Konfirmasi belum berhasil", body: message };
@@ -150,7 +150,7 @@ function OpnameDetailContent() {
       <div className="ds-screen">
         <InlineAlert
           role="alert"
-          title="Dokumen opname tidak bisa dimuat"
+          title="Dokumen gagal dimuat"
           actions={
             <>
               <Button size="sm" variant="secondary" onClick={() => void load()}>
@@ -162,8 +162,7 @@ function OpnameDetailContent() {
             </>
           }
         >
-          {loadError ?? "Opname tidak ditemukan"}. Bisa jadi dokumennya tidak ada atau tautannya
-          keliru.
+          {loadError ?? "Opname tidak ditemukan"}.
         </InlineAlert>
       </div>
     );
@@ -179,8 +178,8 @@ function OpnameDetailContent() {
   const note = isDraft
     ? canMutate
       ? summary.over + summary.under === 0
-        ? "Tidak ada selisih, jadi stok tidak berubah. Konfirmasi hanya menutup dokumen."
-        : `Konfirmasi menimpa stok ${where} dengan hasil hitung untuk ${summary.over + summary.under} item yang selisih. Tidak bisa dibatalkan.`
+        ? "Tidak ada selisih. Konfirmasi menutup dokumen, stok tetap."
+        : `Konfirmasi menimpa stok ${where} untuk ${summary.over + summary.under} item selisih. Tidak bisa dibatalkan.`
       : `Menunggu konfirmasi petugas ${where}.`
     : confirmed
       ? `Stok ${where} sudah disesuaikan${doc.confirmed_at ? ` pada ${formatStamp(doc.confirmed_at)}` : ""}.`
@@ -223,7 +222,7 @@ function OpnameDetailContent() {
         />
 
         {loadError ? (
-          <InlineAlert role="alert" title="Dokumen belum bisa dimuat ulang">
+          <InlineAlert role="alert" title="Dokumen gagal dimuat ulang">
             {loadError}
           </InlineAlert>
         ) : null}
@@ -262,9 +261,7 @@ function OpnameDetailContent() {
               ) : undefined
             }
           >
-            Konfirmasi akan menimpa stok dengan hasil hitung, jadi pergerakan sesudah draf dibuat
-            (kiriman, akhir shift, persediaan masuk) ikut tertimpa. Hitung ulang kalau hasilnya
-            sudah tidak sesuai.
+            Konfirmasi menimpa stok dengan hasil hitung. Mutasi setelah draf ikut tertimpa.
             <ul className="ds-drift-list">
               {drifted.slice(0, 5).map((l) => (
                 <li key={l.id}>

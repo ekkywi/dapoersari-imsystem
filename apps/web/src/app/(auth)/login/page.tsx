@@ -37,18 +37,17 @@ function pesanLogin(raw: string): string {
   return "Gagal masuk";
 }
 
-/** What the person can do next, per error: a wrong password and a dead server need different advice. */
 function saranLogin(pesan: string): string {
   switch (pesan) {
     case "Email atau kata sandi salah":
-      return "Periksa ejaan email dan kata sandi. Lupa sandi? Minta Super Admin mengatur ulang.";
+      return "Cek email dan kata sandi.";
     case "Akun tidak aktif":
-      return "Akun ini sudah dinonaktifkan. Hubungi Super Admin kalau seharusnya masih bisa masuk.";
+      return "Hubungi Super Admin.";
     case "Tidak dapat menghubungi layanan":
     case "Layanan tidak merespons":
-      return "Periksa koneksi internet Anda, lalu coba lagi. Status layanan ada di panel kiri.";
+      return "Layanan tidak terhubung. Coba lagi.";
     default:
-      return "Coba lagi sebentar lagi. Kalau terus gagal, hubungi Super Admin.";
+      return "Gagal masuk. Coba lagi.";
   }
 }
 
@@ -107,8 +106,16 @@ export default function LoginPage() {
         </div>
 
         <div className="ds-login-pitch">
-          <h1 className="ds-login-headline">Satu catatan stok untuk gudang dan dapur.</h1>
+          <h1 className="ds-login-headline">Inventaris gudang dan dapur</h1>
           <div className="ds-login-legend">
+            <span>
+              <LocationShape location="warehouse" className="on-dark" />
+              Gudang
+            </span>
+            <span>
+              <LocationShape location="kitchen" className="on-dark" />
+              Dapur
+            </span>
           </div>
         </div>
 
@@ -149,7 +156,6 @@ export default function LoginPage() {
             <h2 id="login-title" className="ds-login-title">
               Masuk
             </h2>
-            <p className="ds-login-lede">Masukkan akun untuk melanjutkan.</p>
           </div>
 
           <label className="ds-field">
@@ -187,7 +193,7 @@ export default function LoginPage() {
           </Button>
 
           <p className="ds-login-note">
-            Hubungi administrator sistem jika lupa kata sandi.
+            Lupa kata sandi? Hubungi Super Admin.
           </p>
         </form>
       </section>

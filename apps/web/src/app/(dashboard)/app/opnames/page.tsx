@@ -71,12 +71,12 @@ function OpnamesContent() {
           focus ? (
             <LocationTag
               location={focus}
-              label={focus === "warehouse" ? "Pintu gudang" : "Pintu dapur"}
+              label={focus === "warehouse" ? "Gudang" : "Dapur"}
             />
           ) : undefined
         }
         title={titleFor(focus)}
-        lede="Hitung fisik versus persediaan sistem. Stok baru berubah setelah dokumen dikonfirmasi."
+        lede="Hitung fisik vs stok sistem. Draf belum mengubah stok."
         actions={
           canMutate && focus ? (
             <LinkButton href={`/app/opnames/new?focus=${focus}`}>Buat opname</LinkButton>
@@ -86,22 +86,21 @@ function OpnamesContent() {
 
       {drafts > 0 ? (
         <InlineAlert tone="info" title={`${drafts} draf opname belum dikonfirmasi`}>
-          Stok sistem belum berubah sampai drafnya dikonfirmasi. Buka drafnya untuk meninjau
-          selisih.
+          Stok belum berubah. Buka draf untuk tinjau selisih.
         </InlineAlert>
       ) : null}
 
       {loadError ? (
         <InlineAlert
           role="alert"
-          title="Daftar opname belum bisa dimuat"
+          title="Daftar opname gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Coba lagi
             </Button>
           }
         >
-          {loadError}. Periksa koneksi Anda, lalu coba lagi.
+          {loadError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
@@ -127,11 +126,7 @@ function OpnamesContent() {
           <div className="ds-empty">
             <p className="ds-empty-title">{query.trim() ? "Tidak ada yang cocok" : "Belum ada opname"}</p>
             <p className="ds-empty-text">
-              {query.trim()
-                ? "Coba nomor dokumen atau kata di catatan yang lain."
-                : canMutate
-                  ? "Mulai dengan membuat opname baru."
-                  : "Belum ada dokumen opname."}
+              {query.trim() ? "Tidak ada yang cocok." : "Belum ada opname."}
             </p>
           </div>
         ) : (

@@ -37,28 +37,28 @@ const TABS: { id: TabId; label: string; statuses: string[]; hint: string; empty:
     id: "aktif",
     label: "Aktif",
     statuses: ["submitted", "approved", "transferred"],
-    hint: "Permintaan yang sedang berjalan.",
+    hint: "Berjalan",
     empty: "Tidak ada permintaan yang sedang berjalan.",
   },
   {
     id: "setuju",
     label: "Perlu disetujui",
     statuses: ["submitted"],
-    hint: "Menunggu keputusan gudang. Terlama di atas.",
+    hint: "Menunggu gudang. Terlama di atas.",
     empty: "Tidak ada permintaan yang menunggu persetujuan.",
   },
   {
     id: "kirim",
     label: "Siap dikirim",
     statuses: ["approved"],
-    hint: "Sudah disetujui, belum dikirim ke dapur. Terlama di atas.",
+    hint: "Belum dikirim. Terlama di atas.",
     empty: "Tidak ada permintaan yang siap dikirim.",
   },
   {
     id: "jalan",
     label: "Dalam perjalanan",
     statuses: ["transferred"],
-    hint: "Sudah dikirim gudang, menunggu dapur konfirmasi terima. Terlama di atas.",
+    hint: "Menunggu terima dapur. Terlama di atas.",
     empty: "Tidak ada kiriman yang sedang dalam perjalanan.",
   },
   {
@@ -165,12 +165,12 @@ function titleFor(focus: RequestFocus | null): string {
 
 function ledeFor(focus: RequestFocus | null): string {
   if (focus === "warehouse") {
-    return "Permintaan dari dapur.";
+    return "Menunggu tinjauan gudang";
   }
   if (focus === "kitchen") {
-    return "Ajukan kebutuhan bahan ke gudang.";
+    return "Permintaan ke gudang";
   }
-  return "Pengajuan, persetujuan, pengiriman, dan penerimaan.";
+  return "Pengajuan, persetujuan, pengiriman, penerimaan";
 }
 
 function StockRequestsContent() {
@@ -267,7 +267,7 @@ function StockRequestsContent() {
   const kicker = focus ? (
     <LocationTag
       location={focus}
-      label={focus === "warehouse" ? "Pintu gudang" : "Pintu dapur"}
+      label={focus === "warehouse" ? "Gudang" : "Dapur"}
     />
   ) : undefined;
 
@@ -297,14 +297,14 @@ function StockRequestsContent() {
       {loadError ? (
         <InlineAlert
           role="alert"
-          title="Daftar permintaan belum bisa dimuat"
+          title="Daftar permintaan gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Coba lagi
             </Button>
           }
         >
-          {loadError}. Periksa koneksi Anda, lalu coba lagi.
+          {loadError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
@@ -338,7 +338,7 @@ function StockRequestsContent() {
             </p>
             <p className="ds-empty-text">
               {query.trim()
-                ? "Coba nomor dokumen atau nama menu yang lain."
+                ? "Tidak ada yang cocok."
                 : activeTab.empty}
             </p>
           </div>
@@ -387,7 +387,7 @@ function StockRequestsContent() {
                             </>
                           ) : (
                             <span className="ds-cell-sub">
-                              {detailsLoading ? "Memuat isi…" : "Buka dokumen untuk melihat isi"}
+                              {detailsLoading ? "Memuat isi…" : "Buka dokumen"}
                             </span>
                           )}
                         </div>
@@ -418,8 +418,7 @@ function StockRequestsContent() {
 
       {!showKitchenUi && !showWarehouseUi ? (
         <p className="ds-card-hint">
-          Anda hanya dapat melihat daftar permintaan. Buka dari menu Gudang atau Dapur untuk
-          mengambil tindakan.
+          Mode lihat.
         </p>
       ) : null}
     </div>

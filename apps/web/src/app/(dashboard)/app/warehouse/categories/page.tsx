@@ -122,14 +122,14 @@ export default function CategoriesPage() {
       {loadError ? (
         <InlineAlert
           role="alert"
-          title="Daftar kategori belum bisa dimuat"
+          title="Daftar kategori gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Coba lagi
             </Button>
           }
         >
-          {loadError}. Periksa koneksi Anda, lalu coba lagi.
+          {loadError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
@@ -144,7 +144,6 @@ export default function CategoriesPage() {
               onChange={(e) => setQuery(e.target.value)}
             />
           </label>
-          {canWrite ? <p className="ds-card-hint">Klik baris untuk mengubah</p> : null}
         </div>
 
         {loading ? (
@@ -157,9 +156,7 @@ export default function CategoriesPage() {
               {categories.length === 0 ? "Belum ada kategori" : "Tidak ada yang cocok"}
             </p>
             <p className="ds-empty-text">
-              {categories.length === 0
-                ? "Kategori mengelompokkan item, misalnya Protein atau Bumbu. Boleh dikosongkan."
-                : "Coba nama yang lain."}
+              {categories.length === 0 ? "Belum ada kategori." : "Tidak ada yang cocok."}
             </p>
           </div>
         ) : (
@@ -199,7 +196,7 @@ export default function CategoriesPage() {
       <EntityDrawer
         open={drawer !== null}
         title={drawer === "edit" ? "Edit kategori" : "Tambah kategori"}
-        description="Mengelompokkan item di daftar dan lembar opname."
+        description="Kelompok item"
         onClose={closeDrawer}
         onSubmit={() => void save()}
         submitLabel={drawer === "edit" ? "Simpan perubahan" : "Simpan kategori"}

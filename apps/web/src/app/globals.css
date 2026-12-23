@@ -3049,7 +3049,7 @@ button.ds-user-row:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  max-width: 460px;
+  max-width: 620px;
 }
 
 .ds-login-headline {
@@ -3058,6 +3058,7 @@ button.ds-user-row:focus-visible {
   line-height: 1.05;
   font-weight: 600;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .ds-login-legend {

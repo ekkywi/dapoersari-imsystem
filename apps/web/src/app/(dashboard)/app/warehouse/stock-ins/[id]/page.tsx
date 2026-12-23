@@ -64,7 +64,7 @@ function StockInDetailContent() {
       <div className="ds-screen">
         <InlineAlert
           role="alert"
-          title="Dokumen persediaan masuk tidak bisa dimuat"
+          title="Dokumen gagal dimuat"
           actions={
             <>
               <Button size="sm" variant="secondary" onClick={() => void load()}>
@@ -76,8 +76,7 @@ function StockInDetailContent() {
             </>
           }
         >
-          {loadError ?? "Dokumen tidak ditemukan"}. Bisa jadi dokumennya tidak ada atau tautannya
-          keliru.
+          {loadError ?? "Dokumen tidak ditemukan"}.
         </InlineAlert>
       </div>
     );

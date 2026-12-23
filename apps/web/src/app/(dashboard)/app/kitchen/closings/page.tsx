@@ -32,14 +32,14 @@ const PAGE_SIZE = 8;
 function explainSaveError(message: string): { title: string; body: string } {
   if (message.includes("tidak mencukupi")) {
     return {
-      title: "Stok dapur tidak cukup, akhir shift belum tersimpan",
-      body: "Stok dapur berubah sejak halaman ini dibuka. Muat ulang untuk melihat stok terbaru, lalu cek lagi jumlah paketnya.",
+      title: "Stok dapur tidak cukup",
+      body: "Stok berubah. Muat ulang, lalu cek jumlah paket.",
     };
   }
   if (message.includes("data tidak valid")) {
     return {
       title: "Akhir shift belum tersimpan",
-      body: "Data ditolak server. Pastikan tanggalnya terisi dan setiap menu yang dipilih masih aktif serta punya resep.",
+      body: "Data ditolak. Cek tanggal, status menu, dan resep.",
     };
   }
   return { title: "Akhir shift belum tersimpan", body: message };
@@ -195,9 +195,9 @@ export default function ClosingsPage() {
   return (
     <div className="ds-screen">
       <PageHeader
-        kicker={<LocationTag location="kitchen" label="Pintu dapur" />}
+        kicker={<LocationTag location="kitchen" label="Dapur" />}
         title="Akhir shift"
-        lede="Masukkan jumlah paket yang terjual atau dimasak. Stok dapur dikurangi sesuai resep saat disimpan."
+        lede="Paket terjual. Stok dapur dikurangi sesuai resep."
         actions={
           <label className="ds-field ds-field-sm ds-date-field">
             Tanggal
@@ -214,14 +214,14 @@ export default function ClosingsPage() {
       {loadError ? (
         <InlineAlert
           role="alert"
-          title="Data menu dan stok dapur belum bisa dimuat"
+          title="Menu dan stok dapur gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Coba lagi
             </Button>
           }
         >
-          {loadError}. Tanpa data ini bahan yang terpakai tidak bisa dihitung.
+          {loadError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
@@ -246,7 +246,7 @@ export default function ClosingsPage() {
 
               {data.menus.length === 0 ? (
                 <p className="ds-preview-empty">
-                  Belum ada menu aktif. Tambahkan resep di Resep / menu lebih dulu.
+                  Belum ada menu aktif.
                 </p>
               ) : (
                 <div className="ds-sold-grid">
@@ -375,12 +375,12 @@ export default function ClosingsPage() {
               <h2 id="use-title" className="ds-card-title">
                 Bahan yang akan dikurangi
               </h2>
-              <p className="ds-card-hint">Dari stok dapur · dihitung dari resep</p>
+              <p className="ds-card-hint">Stok dapur vs kebutuhan resep</p>
             </div>
 
             {lines.length === 0 ? (
               <p className="ds-preview-empty">
-                Isi jumlah paket di sebelah kiri. Bahan yang terpakai muncul di sini.
+                Belum ada bahan.
               </p>
             ) : (
               <div className="ds-table-wrap">
@@ -444,15 +444,13 @@ export default function ClosingsPage() {
                     </>
                   }
                 >
-                  Stok dapur tidak boleh minus, jadi akhir shift belum bisa disimpan. Cek lagi
-                  jumlah paket, atau sesuaikan stoknya dulu.
+                  Stok dapur tidak boleh minus. Cek jumlah paket atau stok.
                 </InlineAlert>
               ) : null}
 
               {sameDay > 0 && total > 0 ? (
                 <InlineAlert tone="warn" title={`Tanggal ini sudah punya ${sameDay} akhir shift`}>
-                  Menyimpan lagi akan mengurangi stok dapur sekali lagi. Lanjutkan hanya kalau ini
-                  shift yang berbeda.
+                  Stok dapur berkurang lagi.
                 </InlineAlert>
               ) : null}
 
@@ -485,7 +483,7 @@ export default function ClosingsPage() {
                 {saving ? "Menyimpan…" : "Simpan & kurangi stok dapur"}
               </Button>
               <p className="ds-footnote">
-                Akhir shift tidak bisa diubah setelah disimpan. Kesalahan dikoreksi lewat opname.
+                Koreksi lewat opname dapur.
               </p>
             </div>
           </section>

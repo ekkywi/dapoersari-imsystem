@@ -42,14 +42,14 @@ type Loaded = { rows: Row[]; categories: { id: string; name: string }[]; openedA
 function explainSaveError(message: string): { title: string; body: string } {
   if (message.includes("akses ditolak")) {
     return {
-      title: "Peran Anda tidak bisa membuat opname di lokasi ini",
-      body: "Buka lembar dari menu Opname gudang atau Opname dapur yang sesuai dengan peran Anda.",
+      title: "Peran ini tidak bisa membuat opname di lokasi ini",
+      body: "Buka Opname gudang atau Opname dapur sesuai peran.",
     };
   }
   if (message.includes("data tidak valid")) {
     return {
       title: "Lembar belum tersimpan",
-      body: "Server menolak isiannya. Pastikan tiap item hanya satu kali dan hasil hitung tidak negatif.",
+      body: "Isian ditolak. Satu item sekali, hasil hitung ≥ 0.",
     };
   }
   return { title: "Lembar belum tersimpan", body: message };
@@ -180,8 +180,8 @@ function NewOpnameContent() {
       });
       toastSuccess(
         next === "detail"
-          ? "Draf opname dibuat. Tinjau selisihnya, lalu konfirmasi."
-          : "Draf opname disimpan. Stok belum berubah sampai dikonfirmasi.",
+          ? "Draf opname dibuat."
+          : "Draf opname disimpan. Stok belum berubah.",
       );
       router.push(
         next === "detail"
@@ -207,7 +207,7 @@ function NewOpnameContent() {
       <div className="ds-screen">
         <InlineAlert
           tone="info"
-          title={focus ? "Peran Anda tidak bisa membuat opname di sini" : "Pilih lokasi opname dulu"}
+          title={focus ? "Peran ini tidak bisa membuat opname di sini" : "Pilih lokasi opname"}
           actions={
             <>
               <LinkButton size="sm" variant="secondary" href="/app/opnames?focus=warehouse">
@@ -219,8 +219,7 @@ function NewOpnameContent() {
             </>
           }
         >
-          Lembar hitung dibuka dari menu Opname gudang atau Opname dapur, dan hanya oleh peran
-          yang mengelola lokasi itu.
+          Buka dari menu Opname gudang atau Opname dapur.
         </InlineAlert>
       </div>
     );
@@ -235,25 +234,25 @@ function NewOpnameContent() {
         kicker={
           <LocationTag
             location={focus === "kitchen" ? "kitchen" : "warehouse"}
-            label={`Pintu ${where}`}
+            label={where === "dapur" ? "Dapur" : "Gudang"}
           />
         }
         title={`Opname ${where}`}
-        lede="Tulis hasil hitung fisik. Stok sistem baru berubah setelah lembar ini dikonfirmasi."
+        lede="Hasil hitung fisik. Stok berubah setelah konfirmasi."
         actions={<StepPills label="Langkah opname" steps={["Hitung", "Tinjau selisih", "Konfirmasi"]} current={0} />}
       />
 
       {loadError ? (
         <InlineAlert
           role="alert"
-          title="Daftar item dan stok belum bisa dimuat"
+          title="Item dan stok gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Coba lagi
             </Button>
           }
         >
-          {loadError}. Tanpa stok sistem selisihnya tidak bisa dihitung.
+          {loadError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
@@ -307,9 +306,8 @@ function NewOpnameContent() {
                 />
               </div>
               <span className="ds-progress-note">
-                Qty sistem diambil saat lembar dibuka,{" "}
-                <span className="ds-num">{formatClock(data.openedAt)}</span>. Kalau stok berubah
-                sebelum disimpan, server menghitung ulang selisihnya.
+                Qty sistem saat dibuka,{" "}
+                <span className="ds-num">{formatClock(data.openedAt)}</span>.
               </span>
             </div>
 
@@ -318,7 +316,7 @@ function NewOpnameContent() {
             ) : visible.length === 0 ? (
               <div className="ds-empty">
                 <p className="ds-empty-title">Tidak ada item yang cocok</p>
-                <p className="ds-empty-text">Ubah filter kategori, kata kunci, atau centang selisih.</p>
+                <p className="ds-empty-text">Tidak ada yang cocok.</p>
               </div>
             ) : (
               <div className="ds-table-wrap">
@@ -441,7 +439,7 @@ function NewOpnameContent() {
                 </Button>
               </div>
               <p id="sheet-reason" className="ds-sumbar-note">
-                {blockedReason ?? "Hanya item yang sudah diisi yang masuk ke draf. Stok belum berubah."}
+                {blockedReason ?? "Stok belum berubah."}
               </p>
             </div>
           </section>

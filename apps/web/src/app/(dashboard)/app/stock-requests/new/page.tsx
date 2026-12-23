@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { Button, LinkButton } from "@/components/ui/Button";
@@ -191,15 +190,14 @@ function NewRequestContent() {
       <div className="ds-screen">
         <InlineAlert
           tone="info"
-          title="Permintaan hanya diajukan dari pintu dapur"
+          title="Permintaan hanya dari Dapur"
           actions={
             <LinkButton size="sm" variant="secondary" href={backHref}>
               Ke permintaan persediaan
             </LinkButton>
           }
         >
-          Halaman ini untuk Admin Dapur. Super Admin bisa membukanya lewat menu Dapur, Permintaan
-          persediaan.
+          Hanya Admin Dapur.
         </InlineAlert>
       </div>
     );
@@ -208,22 +206,22 @@ function NewRequestContent() {
   return (
     <div className="ds-screen">
       <PageHeader
-        kicker={<LocationTag location="kitchen" label="Pintu dapur" />}
+        kicker={<LocationTag location="kitchen" label="Dapur" />}
         title="Ajukan permintaan ke gudang"
-        lede="Isi berapa paket yang mau dimasak. Bahan dihitung dari resep dan digabung otomatis, jadi gudang menerima satu daftar yang rapi."
+        lede="Paket menu → bahan gudang"
       />
 
       {loadError ? (
         <InlineAlert
           role="alert"
-          title="Data menu dan stok belum bisa dimuat"
+          title="Menu dan stok gagal dimuat"
           actions={
             <Button size="sm" variant="secondary" onClick={() => void load()}>
               Coba lagi
             </Button>
           }
         >
-          {loadError}. Tanpa data ini daftar bahan tidak bisa dihitung.
+          {loadError}. Coba lagi.
         </InlineAlert>
       ) : null}
 
@@ -239,13 +237,11 @@ function NewRequestContent() {
                 <h2 id="menu-title" className="ds-card-title">
                   1. Paket menu
                 </h2>
-                <p className="ds-card-hint">Biarkan 0 untuk menu yang tidak dimasak</p>
+                <p className="ds-card-hint">0 = tidak dimasak</p>
               </div>
               {data.menus.length === 0 ? (
                 <p className="ds-preview-empty">
-                  Belum ada menu aktif. Tambahkan resep di{" "}
-                  <Link href="/app/kitchen/menus">Resep / menu</Link>, atau pakai item tambahan di
-                  bawah.
+                  Belum ada menu aktif.
                 </p>
               ) : (
                 <ul className="ds-menu-list">
@@ -290,7 +286,7 @@ function NewRequestContent() {
                   2. Item di luar resep <span className="ds-card-title-sub">· opsional</span>
                 </h2>
                 <p className="ds-card-hint">
-                  Untuk stok cadangan atau bahan yang belum ada di resep.
+                  Bahan di luar resep
                 </p>
               </div>
 
@@ -354,7 +350,7 @@ function NewRequestContent() {
               <label className="ds-field">
                 <span id="note-title">
                   3. Catatan untuk gudang{" "}
-                  <span className="ds-field-hint">Opsional, misalnya kapan barang dibutuhkan</span>
+                  <span className="ds-field-hint">Opsional</span>
                 </span>
                 <textarea
                   className="ds-textarea"
@@ -387,7 +383,7 @@ function NewRequestContent() {
 
             {draft.length === 0 ? (
               <p className="ds-preview-empty">
-                Isi jumlah paket atau tambah item. Daftar bahan untuk gudang muncul di sini.
+                Belum ada bahan
               </p>
             ) : (
               <ul className="ds-preview-list">
@@ -427,14 +423,13 @@ function NewRequestContent() {
                   {shortLines
                     .map((l) => `${l.name} kurang ${formatQty(l.shortBy, l.unit)}`)
                     .join(", ")}
-                  . Anda tetap bisa mengajukan. Gudang yang memutuskan, dan pengiriman baru bisa
-                  setelah stoknya cukup.
+                  . Masih bisa diajukan. Kirim menunggu stok cukup.
                 </InlineAlert>
               ) : null}
 
               {submitError ? (
                 <InlineAlert role="alert" title="Permintaan belum terkirim">
-                  {submitError}. Isian Anda masih ada, coba ajukan lagi.
+                  {submitError}. Coba lagi.
                 </InlineAlert>
               ) : null}
 
@@ -453,8 +448,7 @@ function NewRequestContent() {
                 {submitting ? "Mengajukan…" : "Ajukan ke gudang"}
               </Button>
               <p className="ds-footnote">
-                Isi permintaan dikunci saat diajukan, jadi perubahan resep sesudahnya tidak
-                mengubah dokumen ini.
+                Isi dikunci saat diajukan. Perubahan resep tidak mengubah dokumen.
               </p>
             </div>
           </section>
